@@ -5,11 +5,13 @@
 | | |
 | --- | --- |
 | **Nama Produk** | Fitur Top-up E-Wallet pada Aplikasi Mobile Banking |
-| **Versi PRD** | 0.1 (draf) |
+| **Versi PRD** | 1.0 (final) |
 | **Versi aplikasi (purwarupa)** | 0.3.0 |
 | **Penulis** | Firman Maulana Bhagaskara (202310370311355) |
 | **Tanggal Pembuatan** | 23 November 2026 |
 | **Riwayat versi aplikasi** | [CHANGELOG.md](CHANGELOG.md) |
+| **Demo (deployment)** | https://firman2244.github.io/Tugas-UX-Skill/ |
+| **Repositori** | https://github.com/Firman2244/Tugas-UX-Skill |
 
 **Deskripsi Produk:** Purwarupa fitur top-up e-wallet dari rekening bank di aplikasi mobile banking (bank secara umum; data riset dari pengguna BCA, BNI, dan bank digital BCA) yang menampilkan saldo yang bisa digunakan, memperingatkan pengguna sebelum PIN, dan memberi kepastian status dana saat top-up gagal. Persona: Farrel Abimanyu, mahasiswa 19–22 tahun.
 
@@ -20,7 +22,7 @@
 - Jalankan lokal: buka `src/index.html` di browser, atau gunakan ekstensi Live Server di VS Code.
 - Cara mencoba: ketik `1215000` di kolom nominal lalu tekan Lanjut untuk melihat peringatan sebelum PIN. Tekan "Gunakan maksimal" lalu lanjut sampai PIN; dengan kotak centang simulasi aktif, top-up gagal satu kali bila nominal di atas Rp1.150.000, lalu "Coba lagi dengan nominal maksimal" menuju layar berhasil.
 - Sejak v0.2.0: tombol Mutasi dan Bantuan di Beranda, "Cek Mutasi" dan "Hubungi CS" di layar gagal, serta "Baca aturan lengkap" membuka layar sungguhan; di Pilih E-Wallet tersedia jalur "Atau top-up via BCA Virtual Account".
-- Deployment (GitHub Pages): https://firman2244.github.io/Tugas-UX-Skill/ (aktif setelah Pages diatur ke "GitHub Actions"; lihat bagian Deployment).
+- Deployment (GitHub Pages): https://firman2244.github.io/Tugas-UX-Skill/.
 
 ## Pengembangan dengan UX Skill dan AI Agent
 Repositori ini memakai [UX Skill](skills/ux-skill/SKILL.md) dan [AGENTS.md](AGENTS.md) sebagai panduan kerja AI agent. UX Skill menetapkan urutan kerja dari insight, requirement, information architecture, user flow, wireframe, sampai purwarupa dan uji kebergunaan. AGENTS.md memuat konteks proyek, struktur berkas, dan aturan yang harus dipatuhi agent (misalnya tidak mengklaim hasil uji yang belum dilakukan dan selalu memperbarui CHANGELOG).
@@ -31,9 +33,11 @@ Repositori ini memakai [UX Skill](skills/ux-skill/SKILL.md) dan [AGENTS.md](AGEN
 **Tujuan produk:** Pengguna mengetahui nominal maksimal top-up tepat saat mengetik nominal, diperingatkan sebelum PIN bila nominal tidak bisa diproses, dan mendapat kepastian status dana (terpotong atau tidak) beserta langkah berikutnya bila top-up gagal.
 
 ## 2. Release
-**Versi rilis:** V0.1, V0.2, V0.3, dan V1.0 (4 iterasi purwarupa dalam 1 minggu) [USULAN].
+**Versi rilis (realisasi):** v0.1.0 (23 November 2026), v0.2.0 dan v0.3.0 (29 November 2026). Rincian perubahan tiap versi ada di [CHANGELOG.md](CHANGELOG.md).
 
-**Jadwal rilis:** Waktu pengerjaan 1 minggu, selesai Senin, 30 November 2026. V0.1 Selasa, 24 November (PRD draf, Fitur 1 dan 2); V0.2 Kamis, 26 November (Fitur 3: layar top-up gagal); V0.3 Sabtu, 28 November (Fitur 4 dan 5, uji kebergunaan singkat); V1.0 Senin, 30 November (perbaikan dari uji dan versi final) [USULAN]. Urutan mengikuti prioritas Worksheet 8: kebutuhan Tinggi (R1, R2, R4, R5) dirilis lebih dulu. Realisasi versi aplikasi dicatat di [CHANGELOG.md](CHANGELOG.md).
+**Cakupan per versi:** v0.1.0: 8 layar alur utama (Fitur 1, 2, 3, 4); v0.2.0: layar Mutasi, Pusat Bantuan, dan jalur BCA Virtual Account (Fitur 5 dan pintasan Fitur 3); v0.3.0: penyempurnaan tampilan tanpa perubahan fitur.
+
+**Versi berikutnya:** Rilis v1.0 direncanakan setelah uji kebergunaan dilakukan dan hasilnya dipakai untuk perbaikan purwarupa. Uji belum dilakukan, sehingga v1.0 belum dirilis [USULAN].
 
 **Fitur utama rilis:** Saldo yang bisa digunakan di halaman input nominal; peringatan sebelum PIN; layar gagal dengan status dana, penyebab, dan langkah berikutnya; pengisian nominal cepat; informasi yang konsisten di semua jalur top-up.
 
