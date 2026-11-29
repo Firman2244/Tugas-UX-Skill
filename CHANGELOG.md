@@ -1,0 +1,40 @@
+# Change Log
+
+Catatan perubahan versi aplikasi (purwarupa) Top-up E-Wallet Mobile Banking.
+Format: [versi] - tanggal, lalu daftar Added / Changed / Removed / Fixed. Versi terbaru ada di bagian atas.
+
+## [0.3.0] - 2026-11-29
+### Changed
+- Tampilan ponsel diperbarui: bingkai perangkat dengan status bar (jam berjalan), kartu saldo gradien di Beranda, ikon pada menu layanan, dan bottom navigation dengan penanda halaman aktif.
+- Alur top-up diberi indikator langkah (1 sampai 4) di Pilih E-Wallet, Input Nominal, Konfirmasi, dan PIN.
+- Kolom nominal dibuat besar dengan awalan "Rp"; hint validasi dibacakan pembaca layar (aria-live).
+- Status pada layar gagal, berhasil, dan peringatan memakai ikon lingkaran bersama teks; layar berhasil menampilkan tanda centang besar.
+- Baris ringkasan, keypad PIN, tombol (bentuk dan efek tekan), serta tombol kembali (44 px, bulat) dirapikan; fokus keyboard kini terlihat jelas.
+- Transisi antarlayar, bottom-sheet peringatan, toast, dan animasi PIN ditambahkan; semua animasi dimatikan bila pengguna memilih prefers-reduced-motion.
+### Catatan
+- Tidak ada perubahan fitur atau alur; hanya tampilan dan kenyamanan penggunaan.
+
+## [0.2.0] - 2026-11-29
+### Added
+- Layar Mutasi: riwayat top-up selama sesi dengan status Berhasil atau "Gagal, dana tidak terpotong"; tampil empty state bila belum ada transaksi.
+- Layar Pusat Bantuan: aturan saldo minimum dan biaya admin, serta tombol Hubungi Layanan Pelanggan (pesan simulasi).
+- Jalur top-up via BCA Virtual Account di Pilih E-Wallet; memakai halaman Input Nominal yang sama dengan jalur e-wallet.
+### Changed
+- Tombol Mutasi dan Bantuan di Beranda kini membuka layar Mutasi dan Pusat Bantuan.
+- "Cek Mutasi" dan "Hubungi CS" di layar gagal kini membuka layar Mutasi dan Pusat Bantuan.
+- "Baca aturan lengkap" di Input Nominal kini membuka Pusat Bantuan; tombol kembali mengembalikan pengguna ke layar asal.
+- Judul halaman purwarupa menampilkan nomor versi.
+### Removed
+- Pesan simulasi "di luar alur prototipe" pada tombol Mutasi, Bantuan, Cek Mutasi, Hubungi CS, dan "Baca aturan lengkap" (diganti layar sungguhan).
+
+## [0.1.0] - 2026-11-23
+### Added
+- Purwarupa interaktif `src/index.html` (satu file HTML, tanpa dependensi, data simulasi) dengan 8 layar: Beranda, Pilih E-Wallet, Input Nominal, Peringatan Nominal, Konfirmasi, PIN, Top-up Gagal, Top-up Berhasil.
+- Input Nominal menampilkan Total Saldo, "Saldo yang bisa digunakan", dan teks bantu (saldo minimal, biaya admin).
+- Validasi nominal dan peringatan sebelum PIN dengan pilihan "Gunakan nominal maksimal" atau "Ubah nominal".
+- Tombol "Gunakan maksimal" dan nominal rekomendasi.
+- Layar top-up gagal: status dana, penyebab, nominal maksimal, tombol "Coba lagi dengan nominal maksimal", Cek Mutasi, dan Hubungi CS.
+- Simulasi top-up gagal setelah PIN (kotak centang).
+### Catatan
+- Cek Mutasi, Hubungi CS, tombol Mutasi dan Bantuan, serta "Baca aturan lengkap" hanya menampilkan pesan simulasi.
+- Belum ada: jalur BCA Virtual Account, layar Mutasi, dan Pusat Bantuan.
