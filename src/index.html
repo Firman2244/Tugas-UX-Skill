@@ -80,9 +80,9 @@ input[type=tel]{border-radius:12px;padding:13px;font-size:16px}
 </head>
 <body>
 <div class="wrap">
-<h1>Prototipe Top-up E-Wallet (data simulasi) · v0.4.0</h1>
+<h1>Prototipe Top-up E-Wallet (data simulasi) · v0.4.1</h1>
 <p class="note">Alur utama: Beranda → Pilih tujuan → Input nominal → Peringatan → Konfirmasi → PIN → Gagal → Coba lagi → Berhasil.</p>
-<label class="sim"><input type="checkbox" id="sim" checked><span>Simulasikan top-up gagal setelah PIN (satu kali). Berlaku bila nominal di atas Rp1.150.000, misalnya lewat tombol “Gunakan maksimal”. Untuk melihat peringatan sebelum PIN, ketik 1215000.</span></label>
+<label class="sim"><input type="checkbox" id="sim" checked><span>Simulasikan top-up gagal setelah PIN (satu kali, berlaku untuk nominal berapa pun). Untuk melihat peringatan sebelum PIN, ketik 1215000.</span></label>
 <div class="phone" id="ph">
 <div class="sb" aria-hidden="true"><span id="clk">09:41</span><span>5G ▮</span></div>
 
@@ -149,9 +149,9 @@ input[type=tel]{border-radius:12px;padding:13px;font-size:16px}
 <section class="scr" id="s6" hidden>
 <div class="top"><b>Top-up Gagal</b></div>
 <div class="st ok" role="status"><span aria-hidden="true">✓</span><span>Status dana: uang Anda tidak terpotong</span></div>
-<div class="box"><label>Penyebab</label><p style="margin:4px 0 0">Saldo Anda berubah saat transaksi diproses (ada biaya otomatis Rp64.000), sehingga nominal yang diminta melebihi batas.</p></div>
+<div class="box"><label>Penyebab</label><p style="margin:4px 0 0">Layanan e-wallet sedang tidak merespons, sehingga top-up belum dapat diproses. Penyebabnya bukan nominal atau saldo Anda.</p></div>
 <div class="box soft"><label>Nominal maksimal yang diperbolehkan</label><div class="big" id="fMax"></div></div>
-<p class="hint" style="color:var(--mut)"><b>Langkah berikutnya:</b> coba lagi dengan nominal maksimal. Jika saldo sempat terpotong, dana kembali otomatis paling lama 1×24 jam (contoh; mengikuti kebijakan bank).</p>
+<p class="hint" style="color:var(--mut)"><b>Langkah berikutnya:</b> coba lagi sekarang dengan data yang sama. Jika saldo sempat terpotong, dana kembali otomatis paling lama 1×24 jam (contoh; mengikuti kebijakan bank).</p>
 <div class="sp"></div>
 <button class="p" id="retry" style="margin-bottom:8px"></button>
 <div style="display:flex;gap:8px"><button style="flex:1" data-go="s8">Cek Mutasi</button><button style="flex:1" data-go="s9">Hubungi CS</button></div>
@@ -189,10 +189,10 @@ function rp(n){return "Rp"+n.toLocaleString("id-ID")}
 function go(id){var c=document.querySelector(".scr:not([hidden])");if(c&&(id==="s8"||id==="s9"))S.from=c.id;document.querySelectorAll(".scr").forEach(function(e){e.hidden=e.id!==id});
  if(id==="s8")$("mut").innerHTML=S.hist.length?S.hist.map(function(h){return '<div class="box"><div class="row"><b>Top-up '+h.w+'</b><b>'+rp(h.a)+'</b></div><div class="st '+(h.ok?"ok":"w")+'" style="margin:6px 0 0;font-weight:600"><span aria-hidden="true">'+(h.ok?"✓":"!")+'</span><span>'+(h.ok?"Berhasil":"Gagal, dana tidak terpotong")+'</span></div></div>'}).join(""):'<p class="note" style="text-align:center;margin-top:40px">Belum ada transaksi top-up.<br>Transaksi yang dibuat di purwarupa muncul di sini.</p>';if(id==="s1")$("hTot").textContent=rp(S.tot);
  if(id==="s3"){$("t3").textContent="Top-up "+S.w;$("tot").textContent=rp(S.tot);$("use").textContent=rp(S.mx);
-  var r=[50000,100000,500000,1000000].filter(function(v){return v<=S.mx});$("rec").innerHTML=r.map(function(v){return '<button data-v="'+v+'">'+rp(v)+'</button>'}).join("");chk()}
+  var r=[50000,100000,500000,1000000].filter(function(v){return v<=S.mx});$("rec").innerHTML=r.map(function(v){return '<button data-v="'+v+'">'+rp(v)+'</button>'}).join("");$("amt").value=S.a?S.a.toLocaleString("id-ID"):"";chk()}
  if(id==="s4"){$("cW").textContent=S.w;$("cN").textContent=$("num").value;$("cA").textContent=rp(S.a);$("cT").textContent=rp(S.a+1000);$("cS").textContent=rp(S.tot-S.a-1000)}
  if(id==="s5"){S.pin="";dots()}
- if(id==="s6"){$("fMax").textContent=rp(S.mx);$("retry").textContent="Coba lagi dengan nominal maksimal ("+rp(S.mx)+")"}
+ if(id==="s6"){$("fMax").textContent=rp(S.mx);$("retry").textContent="Coba lagi dengan nominal "+rp(S.a)}
  if(id==="s7"){$("rW").textContent=S.w;$("rA").textContent=rp(S.a);$("rS").textContent=rp(S.tot-S.a-1000)}}
 function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2200)}
 function setAmt(v){S.a=v;$("amt").value=v?v.toLocaleString("id-ID"):"";chk()}
@@ -200,7 +200,7 @@ function chk(){var v=S.a,h=$("hint");$("b3").disabled=!v;
  if(v>S.mx){h.innerHTML='<span class="err">Melebihi saldo yang bisa digunakan. Maksimal '+rp(S.mx)+'.</span>'}else if(v){h.textContent="Nominal dapat diproses."}else{h.textContent="Isi nominal atau pilih di bawah."}
  document.querySelectorAll("#rec button").forEach(function(b){b.className=+b.dataset.v===v?"on":""})}
 function dots(){$("dots").innerHTML=[0,1,2,3,4,5].map(function(i){return '<i class="'+(i<S.pin.length?"f":"")+'"></i>'}).join("")}
-function proc(){go("s0");setTimeout(function(){if($("sim").checked&&S.a>1150000){$("sim").checked=false;S.tot=TOT-64000;S.mx=1150000;S.hist.unshift({w:S.w,a:S.a,ok:0});go("s6")}else{S.hist.unshift({w:S.w,a:S.a,ok:1});go("s7")}},1300)}
+function proc(){go("s0");setTimeout(function(){if($("sim").checked){$("sim").checked=false;S.hist.unshift({w:S.w,a:S.a,ok:0});go("s6")}else{S.hist.unshift({w:S.w,a:S.a,ok:1});go("s7")}},1300)}
 function wal(){var b=document.querySelector("#wal .on");$("b2").disabled=!((b||S.va)&&$("num").value.replace(/\D/g,"").length>=8)}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go],[data-t],[data-v],[data-back],#wal button");if(!b)return;if(b.tagName==="A")e.preventDefault();
  if(b.dataset.t)return toast(b.dataset.t);
@@ -219,7 +219,7 @@ $("wedit").onclick=function(){cw();$("amt").focus()};$("dim").onclick=cw;
 $("wmax").onclick=function(){cw();setAmt(S.mx)};
 $("pad").innerHTML=["1","2","3","4","5","6","7","8","9","","0","⌫"].map(function(k){return k?'<button data-k="'+k+'">'+k+'</button>':"<span></span>"}).join("");
 $("pad").onclick=function(e){var k=e.target.dataset.k;if(!k)return;if(k==="⌫")S.pin=S.pin.slice(0,-1);else if(S.pin.length<6)S.pin+=k;dots();if(S.pin.length===6)setTimeout(proc,200)};
-$("retry").onclick=function(){S.a=S.mx;go("s4")};
+$("retry").onclick=function(){go("s4")};
 $("done").onclick=function(){S.tot=TOT;S.mx=MX;S.a=0;$("amt").value="";go("s1")};
 var PG={s2:1,s3:2,s4:3,s5:4};Object.keys(PG).forEach(function(k){var t=document.querySelector("#"+k+" .top"),p=document.createElement("div");p.className="prog";p.setAttribute("role","img");p.setAttribute("aria-label","Langkah "+PG[k]+" dari 4");p.innerHTML='<i style="width:'+PG[k]*25+'%"></i><small>Langkah '+PG[k]+' dari 4</small>';t.after(p)});
 function clk(){var d=new Date();$("clk").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}clk();setInterval(clk,30000);

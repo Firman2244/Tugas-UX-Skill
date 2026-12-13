@@ -3,6 +3,14 @@
 Catatan perubahan versi aplikasi (purwarupa) Top-up E-Wallet Mobile Banking.
 Format: [versi] - tanggal, lalu daftar Added / Changed / Removed / Fixed. Versi terbaru ada di bagian atas.
 
+## [0.4.1] - 2026-12-13
+### Fixed
+- Kolom nominal di Input Nominal tidak lagi menampilkan angka lama setelah pengguna kembali dari Konfirmasi atau memakai "Coba lagi"; kolom, hint validasi, dan nominal di Konfirmasi kini selalu sama.
+- Simulasi top-up gagal tidak lagi mengubah Total Saldo dan "Saldo yang bisa digunakan". Sebelumnya saldo turun Rp64.000 (menjadi Rp1.201.000 dan Rp1.150.000) padahal layar gagal menyatakan dana tidak terpotong.
+### Changed
+- Penyebab pada layar gagal menjadi "Layanan e-wallet sedang tidak merespons"; kegagalan simulasi berlaku satu kali untuk nominal berapa pun (sebelumnya hanya nominal di atas Rp1.150.000).
+- Tombol di layar gagal menjadi "Coba lagi dengan nominal [nominal yang diisi]" dan mempertahankan tujuan serta nominal; teks "Langkah berikutnya" disesuaikan.
+
 ## [0.4.0] - 2026-12-12
 ### Added
 - Mode uji: membuka `index.html?uji` menyembunyikan kotak simulasi kegagalan dan petunjuk alur, agar peserta uji kebergunaan tidak melihat skenario di balik purwarupa. Tanpa `?uji`, tampilan tetap seperti sebelumnya.
