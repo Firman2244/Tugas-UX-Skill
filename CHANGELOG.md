@@ -3,6 +3,14 @@
 Catatan perubahan versi aplikasi (purwarupa) Top-up E-Wallet Mobile Banking.
 Format: [versi] - tanggal, lalu daftar Added / Changed / Removed / Fixed. Versi terbaru ada di bagian atas.
 
+## [0.4.0] - 2026-12-12
+### Added
+- Mode uji: membuka `index.html?uji` menyembunyikan kotak simulasi kegagalan dan petunjuk alur, agar peserta uji kebergunaan tidak melihat skenario di balik purwarupa. Tanpa `?uji`, tampilan tetap seperti sebelumnya.
+### Changed
+- Nomor versi pada judul halaman menjadi v0.4.0.
+### Catatan
+- Tidak ada perubahan fitur atau alur bagi pengguna.
+
 ## [0.3.0] - 2026-11-29
 ### Changed
 - Tampilan ponsel diperbarui: bingkai perangkat dengan status bar (jam berjalan), kartu saldo gradien di Beranda, ikon pada menu layanan, dan bottom navigation dengan penanda halaman aktif.
