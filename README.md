@@ -21,7 +21,7 @@
 - Jalankan lokal: buka `src/index.html` di browser, atau gunakan ekstensi Live Server di VS Code.
 - Cara mencoba: ketik `1215000` di kolom nominal lalu tekan Lanjut untuk melihat peringatan sebelum PIN. Tekan "Gunakan maksimal" lalu lanjut sampai PIN; dengan kotak centang simulasi aktif, top-up gagal satu kali bila nominal di atas Rp1.150.000, lalu "Coba lagi dengan nominal maksimal" menuju layar berhasil.
 - Sejak v0.2.0: tombol Mutasi dan Bantuan di Beranda, "Cek Mutasi" dan "Hubungi CS" di layar gagal, serta "Baca aturan lengkap" membuka layar sungguhan; di Pilih E-Wallet tersedia jalur "Atau top-up via BCA Virtual Account".
-- Deployment (GitHub Pages): https://firman2244.github.io/RekayasaInteraksi-UXSkill/ (aktif setelah Pages diatur ke "GitHub Actions"; lihat bagian Deployment).
+- Deployment (GitHub Pages): https://firman2244.github.io/Tugas-UX-Skill/ (aktif setelah Pages diatur ke "GitHub Actions"; lihat bagian Deployment).
 
 ## Pengembangan dengan UX Skill dan AI Agent
 Repositori ini memakai [UX Skill](skills/ux-skill/SKILL.md) dan [AGENTS.md](AGENTS.md) sebagai panduan kerja AI agent. UX Skill menetapkan urutan kerja dari insight, requirement, information architecture, user flow, wireframe, sampai purwarupa dan uji kebergunaan. AGENTS.md memuat konteks proyek, struktur berkas, dan aturan yang harus dipatuhi agent (misalnya tidak mengklaim hasil uji yang belum dilakukan dan selalu memperbarui CHANGELOG).
