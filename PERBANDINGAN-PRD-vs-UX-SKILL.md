@@ -7,7 +7,7 @@ Proyek yang sama (Top-up E-Wallet Mobile Banking, mata kuliah Rekayasa Interaksi
 | Repositori | [Firman2244/RekayasaInteraksi](https://github.com/Firman2244/RekayasaInteraksi) | [Firman2244/Tugas-UX-Skill](https://github.com/Firman2244/Tugas-UX-Skill) (repositori ini) |
 | Panduan kerja | PRD dan worksheet | PRD + `skills/ux-skill/` (7 tahap, 7 berkas referensi) + `AGENTS.md` |
 
-> **Cara membaca dokumen ini.** Perbandingan di bawah adalah perbandingan **artefak dan proses** yang tercatat di kedua repositori per 18 Desember 2026. Ini bukan perbandingan hasil uji pengguna dan bukan eksperimen terkendali (lihat bagian 4). Bagian yang tidak dapat dinilai dari isi repositori ditulis demikian.
+> **Cara membaca dokumen ini.** Perbandingan di bawah adalah perbandingan **artefak dan proses** yang tercatat di kedua repositori per 18 Desember 2026. Ini bukan perbandingan hasil uji pengguna dan bukan eksperimen terkendali (lihat bagian 5). Bagian yang tidak dapat dinilai dari isi repositori ditulis demikian.
 
 ## 1. Perbandingan artefak
 | Aspek | PRD only | PRD + UX Skill |
@@ -23,9 +23,23 @@ Proyek yang sama (Top-up E-Wallet Mobile Banking, mata kuliah Rekayasa Interaksi
 | Konvensi aksesibilitas tertulis | Hanya di persyaratan non-fungsional PRD (mis. status tidak hanya dengan warna) | Ditulis di `AGENTS.md` dan `05-prototype.md` (target 44 px, mode terang/gelap, reduced-motion), lalu dirinci di `DESIGN-SYSTEM.md` |
 | Dukungan uji kebergunaan di purwarupa | Tidak tercatat | Parameter `?uji` dan `?uji&gagal` (v0.4.0, v0.5.0) |
 | Deployment | Tidak ada sebelumnya; ditambahkan workflow GitHub Pages pada 18 Des 2026 | GitHub Actions ke GitHub Pages sejak 29 Nov 2026 |
-| Berkas purwarupa di repositori | Tidak ada pada commit terakhir (`prototype/` disebut di README tetapi tidak ter-push) | `src/index.html` (v0.5.0) |
+| Berkas purwarupa di repositori | `prototype/index.html` (dibuat 23 Nov 2026; baru dimasukkan ke repositori 18 Des 2026 dari salinan lokal karena sebelumnya tidak ter-push) | `src/index.html` (v0.5.0) |
 
-## 2. Perbandingan proses
+## 2. Perbandingan purwarupa
+Dibandingkan dengan membaca kode kedua `index.html` dan menjalankannya di browser (18 Des 2026). Ini perbandingan fitur dan tampilan, bukan uji pengguna.
+
+| Aspek | PRD only (`prototype/index.html`) | PRD + UX Skill (`src/index.html` v0.5.0) |
+| --- | --- | --- |
+| Layar | 8 layar alur utama + layar Memproses | Sama, ditambah Mutasi dan Pusat Bantuan |
+| Mutasi, Bantuan, Cek Mutasi, Hubungi CS, Baca aturan lengkap | Hanya toast "di luar alur prototipe" | Membuka layar sungguhan; tombol kembali ke layar asal |
+| Jalur BCA Virtual Account (Fitur 5, R8) | Tidak ada | Ada, memakai Input Nominal yang sama |
+| Cara mensimulasikan gagal | Kotak centang di atas ponsel (gagal satu kali bila nominal di atas Rp1.150.000, padahal batas Rp1.214.000) | Pilihan "Tetap lanjutkan (tidak disarankan)" pada peringatan; gagal hanya bila nominal melebihi batas |
+| Dukungan uji kebergunaan | Tidak ada; petunjuk skenario selalu terlihat | `?uji` menyembunyikan petunjuk; `?uji&gagal` membuka layar Gagal |
+| Indikator langkah | Tidak ada | "Langkah 1 dari 4" sampai "Langkah 4 dari 4" |
+| Hint validasi untuk pembaca layar (`aria-live`) | Tidak ada | Ada |
+| Tampilan | Gaya wireframe mid-fidelity | Bingkai ponsel, kartu saldo gradien, ikon menu, animasi (dimatikan oleh reduced-motion) |
+
+## 3. Perbandingan proses
 | Aspek | PRD only | PRD + UX Skill |
 | --- | --- | --- |
 | Urutan kerja | Mengikuti urutan worksheet (insight → requirement → IA → flow → wireframe → purwarupa) | Urutan yang sama, ditulis sebagai tahap 1-7 dengan templat dan cek per tahap |
@@ -34,22 +48,21 @@ Proyek yang sama (Top-up E-Wallet Mobile Banking, mata kuliah Rekayasa Interaksi
 | Pencegahan klaim tanpa bukti | Penanda `[USULAN]` pada PRD | Penanda `[USULAN]` ditambah aturan eksplisit di `SKILL.md` dan `AGENTS.md` (jangan mengarang kutipan, jumlah responden, atau hasil uji) |
 | Pemeriksaan sebelum menyerahkan hasil | Tidak tertulis | Daftar periksa di `SKILL.md` dan "Definisi selesai" di `AGENTS.md` |
 
-## 3. Apa yang dapat dan tidak dapat disimpulkan
+## 4. Apa yang dapat dan tidak dapat disimpulkan
 Dapat disimpulkan dari isi repositori:
 - Repositori PRD + UX Skill memuat lebih banyak dokumentasi proses dan aturan kerja yang tertulis, serta riwayat rilis yang lebih rinci.
 - Purwarupa pada repositori PRD + UX Skill mencakup seluruh fitur PRD (Fitur 1-5); catatan repositori PRD only menyebut Fitur 5, Mutasi, dan Pusat Bantuan belum tercakup.
 - Purwarupa pada repositori PRD + UX Skill memiliki fasilitas pendukung uji (`?uji`, `?uji&gagal`) dan deployment otomatis.
 
 **Tidak** dapat disimpulkan:
-- Bahwa UX Skill **menyebabkan** perbedaan di atas (lihat bagian 4).
+- Bahwa UX Skill **menyebabkan** perbedaan di atas (lihat bagian 5).
 - Bahwa salah satu purwarupa lebih mudah dipakai pengguna. Tidak ada uji pembanding; uji kebergunaan dilakukan pada purwarupa PRD + UX Skill, sehingga tidak ada data PRD only untuk dibandingkan.
-- Kualitas antarmuka purwarupa PRD only, karena berkas purwarupanya tidak ada di repositori. Satu-satunya dasar adalah deskripsi di README dan CHANGELOG-nya.
 
-## 4. Batasan perbandingan
+## 5. Batasan perbandingan
 1. **Waktu kerja tidak setara.** Repositori PRD only terakhir diperbarui 23 November; repositori PRD + UX Skill dikerjakan sampai 14 Desember. Sebagian perbedaan fitur dan jumlah rilis dapat berasal dari waktu yang lebih panjang, bukan dari UX Skill.
 2. **Bukan eksperimen terkendali.** Penulis, topik, dan sumber riset sama; tidak ada pengulangan, pembanding buta, atau metrik yang disepakati sebelumnya.
 3. **Dokumen spesifikasi ditulis belakangan.** `UX-SPEC.md`, `INTERACTION-SPEC.md`, `DESIGN-SYSTEM.md`, dan `ACCEPTANCE-CRITERIA.md` disusun pada 18 Desember 2026 dari purwarupa v0.5.0 yang sudah ada. Keempatnya tidak memengaruhi cara purwarupa dibuat; nilainya adalah dokumentasi dan pemeriksaan, bukan penyebab.
-4. **Purwarupa PRD only tidak tersedia untuk diperiksa**, sehingga perbandingan antarmuka tidak dilakukan.
+4. **Purwarupa PRD only baru dimasukkan ke repositori pada 18 Desember 2026** dari salinan lokal; isinya adalah versi 23 November (sesuai CHANGELOG 0.2.0 repositori tersebut).
 
-## 5. Kesimpulan
-Berdasarkan isi kedua repositori, pendekatan PRD + UX Skill menghasilkan dokumentasi proses yang lebih lengkap, aturan kerja yang tertulis, cakupan fitur yang penuh, dan fasilitas uji pada purwarupa. Hubungan sebab-akibat antara UX Skill dan hasil tersebut belum dapat dipastikan karena waktu pengerjaan berbeda dan tidak ada uji pembanding. Untuk menjawabnya diperlukan: purwarupa PRD only yang lengkap, waktu kerja yang setara, dan uji kebergunaan dengan tugas serta peserta yang sama pada kedua purwarupa.
+## 6. Kesimpulan
+Berdasarkan isi kedua repositori, pendekatan PRD + UX Skill menghasilkan dokumentasi proses yang lebih lengkap, aturan kerja yang tertulis, cakupan fitur yang penuh, dan fasilitas uji pada purwarupa (bagian 1 dan 2). Hubungan sebab-akibat antara UX Skill dan hasil tersebut belum dapat dipastikan karena waktu pengerjaan berbeda dan tidak ada uji pembanding. Untuk menjawabnya diperlukan: waktu kerja yang setara, dan uji kebergunaan dengan tugas serta peserta yang sama pada kedua purwarupa.
