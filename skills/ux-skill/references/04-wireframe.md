@@ -16,3 +16,7 @@
 | Feedback | Pengguna tahu hasil tindakannya (validasi, proses, hasil)? |
 | Error state | Ada tampilan saat salah atau gagal? |
 | Empty state | Ada tampilan saat data kosong? |
+
+## Hasil di repositori ini
+- Wireframe 8 layar alur utama: `docs/wireframe/` (ditampilkan di README bagian 4).
+- Layar Mutasi dan Pusat Bantuan ditambahkan di purwarupa v0.2.0 dan belum punya wireframe; dicatat di kesenjangan `UX-SPEC.md`.

@@ -5,7 +5,7 @@
 | | |
 | --- | --- |
 | **Nama Produk** | Fitur Top-up E-Wallet pada Aplikasi Mobile Banking |
-| **Versi PRD** | 0.1 (draf) |
+| **Versi PRD** | 0.2 (diperbarui dengan hasil uji kebergunaan, 19 Desember 2026) |
 | **Versi aplikasi (purwarupa)** | 0.7.0 (Laravel); HTML di `src/` tetap 0.5.0 |
 | **Penulis** | Firman Maulana Bhagaskara (202310370311355) |
 | **Tanggal Pembuatan** | 23 November 2026 |
@@ -25,12 +25,13 @@
 - Website versi HTML (GitHub Pages): https://firman2244.github.io/Tugas-UX-Skill/ (lihat bagian Deployment).
 - Website versi Laravel + MySQL (InfinityFree): https://uxskill.infinityfree.me (riwayat transaksi dalam JSON: https://uxskill.infinityfree.me/transaksi)
 - Uji kebergunaan (tugas + kuesioner + metrik otomatis dalam satu halaman): https://uxskill.infinityfree.me/uji
+- Hasil Pengujian UX (kuesioner, bukti penyebaran, analisa hasil kuesioner, analisa UX): https://drive.google.com/drive/folders/1KvqaadAQmMk_XR49x3NaNwRnp8fnDyuH?usp=sharing
 
 ## Pengembangan dengan UX Skill dan AI Agent
-Repositori ini memakai [UX Skill](skills/ux-skill/SKILL.md) dan [AGENTS.md](AGENTS.md) sebagai panduan kerja AI agent. UX Skill menetapkan urutan kerja dari insight, requirement, information architecture, user flow, wireframe, sampai purwarupa dan uji kebergunaan. AGENTS.md memuat konteks proyek, struktur berkas, dan aturan yang harus dipatuhi agent (misalnya tidak mengklaim hasil uji yang belum dilakukan dan selalu memperbarui CHANGELOG).
+Repositori ini memakai [UX Skill](skills/ux-skill/SKILL.md) dan [AGENTS.md](AGENTS.md) sebagai panduan kerja AI agent. UX Skill menetapkan urutan kerja 8 tahap: insight dan requirement, information architecture, user flow, wireframe, purwarupa, uji kebergunaan, spesifikasi turunan (UX-SPEC, INTERACTION-SPEC, DESIGN-SYSTEM, ACCEPTANCE-CRITERIA), serta dokumentasi dan perbandingan. Setiap tahap punya templat dan cek di `skills/ux-skill/references/`. AGENTS.md memuat konteks proyek, struktur berkas, dan aturan yang harus dipatuhi agent (misalnya tidak mengklaim hasil uji yang belum dilakukan dan selalu memperbarui CHANGELOG).
 
 ## Dokumen Spesifikasi UX
-Dokumen berikut menerangkan purwarupa v0.5.0 dan disusun dari kode serta PRD ini (bukan mendahului purwarupa).
+Dokumen berikut menerangkan purwarupa v0.5.0 dan disusun dari kode serta PRD ini (bukan mendahului purwarupa). Versi Laravel (0.6.0 dan 0.7.0) memakai tampilan dan alur yang sama; perbedaannya dicatat di INTERACTION-SPEC bagian 8 dan 9. Hasil uji kebergunaan 18 Desember 2026 sudah dimasukkan ke UX-SPEC dan ACCEPTANCE-CRITERIA.
 
 | Dokumen | Isi |
 | --- | --- |
@@ -61,7 +62,7 @@ Dokumen berikut menerangkan purwarupa v0.5.0 dan disusun dari kode serta PRD ini
 | Fitur 4: Pengisian nominal cepat | Sedang | Ada di purwarupa |
 | Fitur 5: Konsistensi antarjalur | Sedang | Ada di purwarupa (jalur e-wallet dan BCA Virtual Account memakai halaman Input Nominal yang sama) |
 
-Uji kebergunaan belum dilakukan sehingga target UX pada PRD masih usulan.
+Uji kebergunaan sudah dilakukan pada 18 Desember 2026 (tanpa moderator, 9 responden, versi Laravel `/uji`). Target R3, R5, dan R6 tercapai; R1, R2, dan R4 belum tercapai. Rincian di bagian 5 (Analytics) dan di folder [Pengujian UX](https://drive.google.com/drive/folders/1KvqaadAQmMk_XR49x3NaNwRnp8fnDyuH?usp=sharing). Perbaikan dari hasil uji belum diterapkan pada purwarupa.
 
 ## 3. Features
 
@@ -127,9 +128,9 @@ Layar Mutasi dan Pusat Bantuan ditambahkan pada v0.2.0 dan belum punya gambar wi
 ## 5. Analytics
 **Data yang akan dikumpulkan:** Hasil uji kebergunaan purwarupa: ketepatan jawaban tugas, waktu penyelesaian, jumlah ketukan, penilaian keyakinan dana (skala 1–5), dan catatan observasi; hasil uji skenario nominal (di bawah, tepat pada, dan di atas saldo yang bisa digunakan).
 
-**Alat analitik yang digunakan:** Lembar pencatatan uji (spreadsheet), kuesioner skala 1–5, dan catatan observasi pada purwarupa interaktif [USULAN].
+**Alat analitik yang digunakan:** Halaman uji `/uji` pada versi Laravel yang mencatat metrik perilaku otomatis (durasi, ketukan, urutan layar, pilihan di peringatan, hasil top-up) dan kuesioner (pertanyaan per tugas skala 1–5, System Usability Scale, masukan akhir); hasil disimpan di tabel `hasil_uji` dan diekspor ke CSV/rekap PDF.
 
-**Metrik yang diukur** (target adalah usulan yang perlu diuji, bukan hasil pengukuran):
+**Metrik yang diukur** (target disusun sebagai usulan sebelum uji; hasilnya di tabel bawah):
 - Minimal 4 dari 5 peserta uji menentukan nominal maksimal dengan benar dalam 10 detik (R1).
 - Minimal 4 dari 5 peserta uji dapat menjelaskan perbedaan Total Saldo dan saldo yang bisa digunakan (R2).
 - Nominal maksimal terisi dengan satu ketukan dan nominal rekomendasi tidak pernah melebihi batas (R3).
@@ -138,20 +139,34 @@ Layar Mutasi dan Pusat Bantuan ditambahkan pada v0.2.0 dan belum punya gambar wi
 - Coba ulang dengan maksimal 2 ketukan tanpa mengetik ulang tujuan top-up (R6).
 - Informasi saldo dan batas nominal tampil sama di semua jalur top-up (R8).
 
+**Hasil uji kebergunaan (18 Desember 2026, 9 responden, tanpa moderator):**
+
+| Req | Target | Hasil | Status |
+| --- | --- | --- | --- |
+| R1 | ≥80% menemukan nominal maksimal dengan benar dalam 10 detik | 4/9 (44%) menjawab Rp1.214.000; median durasi Tugas 1 41,4 detik | Belum tercapai |
+| R2 | ≥80% menjelaskan beda Total Saldo dan saldo yang bisa digunakan | 4/9 (44%) jelas; 6/9 (67%) bila jawaban sebagian dihitung | Belum tercapai |
+| R3 | Satu ketukan; nominal rekomendasi tidak melebihi batas | Semua pengguna "Gunakan maksimal" mendapat Rp1.214.000; chip tertinggi Rp1.000.000 | Tercapai |
+| R4 | Tidak sampai PIN untuk nominal yang pasti gagal | 3 dari 6 yang melihat peringatan memilih "Tetap lanjutkan" dan sampai PIN | Belum tercapai |
+| R5 | ≥80% yakin uangnya aman di layar gagal | 4/5 (80%) yang melihat layar gagal; 5/5 menjawab tidak terpotong | Tercapai (n = 5) |
+| R6 | Coba ulang ≤2 ketukan tanpa mengetik ulang tujuan | 2 peserta pulih lewat "Coba lagi" dalam 4,8 dan 9,8 detik | Tercapai (n = 2) |
+| R8 | Informasi sama di semua jalur | 1 peserta memakai BCA Virtual Account dan mendapat batas yang sama | Sesuai (n = 1) |
+
+Skor SUS rata-rata 76,9 (median 75; rentang 55–100), 6 dari 9 di atas acuan 68. Usulan perbaikan berprioritas tinggi: menghapus "Tetap lanjutkan" dan menonaktifkan Lanjut bila nominal melebihi batas (R4); label nominal maksimal yang tegas dan pemisahan angka saldo minimal dari chip nominal (R1, R3); rincian rumus saldo (R2); serta saldo terkini dan ikon gagal yang tegas di layar gagal (R5–R7).
+
 ## 6. Future Work
 **Pekerjaan atau fitur masa depan:** Integrasi dengan sistem inti bank dan layanan e-wallet nyata; estimasi waktu penyelesaian sesuai kebijakan bank; notifikasi status top-up; penerapan pola yang sama pada transfer dan pembayaran lain; pengujian A/B; validasi aturan saldo mengendap dengan Product Owner serta tim Risk, Compliance, dan Keamanan bank.
 
 **Alasan dan manfaatnya:** Saat ini di luar batasan purwarupa (data simulasi, tanpa integrasi bank); pengembangan lanjutan membawa fitur ke pengguna nyata dan berpotensi mengurangi aduan top-up gagal ke Layanan Pelanggan.
 
 ## Pemangku Kepentingan
-**Posisi berkepentingan dan peran:** Perancang (Firman Maulana Bhagaskara): riset, requirement, arsitektur informasi, dan desain; Dosen Pengampu Mata Kuliah Rekayasa Interaksi (UX): membimbing dan menilai; peserta uji (mahasiswa pengguna mobile banking, sekitar 5 orang): menguji purwarupa. Pemangku kepentingan produk (Worksheet 3 dan 8): Nasabah (Core User); Customer Service / Contact Center bank (Secondary User, diuntungkan oleh Fitur 3); Product Owner mobile banking serta tim Risk, Compliance, dan Keamanan (perlu dilibatkan untuk Fitur 1 dan 2).
+**Posisi berkepentingan dan peran:** Perancang (Firman Maulana Bhagaskara): riset, requirement, arsitektur informasi, dan desain; Dosen Pengampu Mata Kuliah Rekayasa Interaksi (UX): membimbing dan menilai; peserta uji (9 responden pengguna mobile banking pada 18 Desember 2026, 8 mahasiswa dan 1 pekerja): menguji purwarupa. Pemangku kepentingan produk (Worksheet 3 dan 8): Nasabah (Core User); Customer Service / Contact Center bank (Secondary User, diuntungkan oleh Fitur 3); Product Owner mobile banking serta tim Risk, Compliance, dan Keamanan (perlu dilibatkan untuk Fitur 1 dan 2).
 
 **Keterangan keterlibatan:** Dosen terlibat melalui bimbingan dan penilaian worksheet; peserta uji dilibatkan setelah purwarupa selesai; pihak bank belum terlibat dalam tugas ini dan perlu dilibatkan bila fitur dikembangkan nyata.
 
 ## Risiko dan Kendala
 **Risiko yang diperkirakan:** Saldo yang bisa digunakan tidak sesuai dengan sistem bank (mitigasi: ambil dari sistem inti dan validasi ulang di server); status dana ditampilkan aman padahal belum pasti (mitigasi: status "sedang dicek"); aturan saldo mengendap dan biaya admin berbeda antarbank atau produk (mitigasi: nilai dari konfigurasi bank, bukan tertulis tetap); halaman input menjadi padat (mitigasi: teks bantu ringkas dan uji kebergunaan).
 
-**Kendala atau batasan:** Data riset berasal dari 8 mahasiswa sehingga belum dapat digeneralisasi; target UX adalah usulan yang belum diuji; perbedaan tampilan antarjalur (R8) belum diverifikasi pada aplikasi; estimasi waktu penyelesaian bergantung pada kebijakan bank; purwarupa tanpa integrasi bank; waktu pengerjaan hanya 1 minggu sehingga pengujian terbatas sekitar 5 peserta.
+**Kendala atau batasan:** Data riset berasal dari 8 mahasiswa sehingga belum dapat digeneralisasi; sebagian target UX belum tercapai pada uji 9 responden tanpa moderator dan hasilnya bersifat indikatif; perbedaan tampilan antarjalur (R8) belum diverifikasi pada aplikasi; estimasi waktu penyelesaian bergantung pada kebijakan bank; purwarupa tanpa integrasi bank; waktu pengerjaan terbatas sehingga uji dilakukan tanpa moderator dengan 9 responden.
 
 ## Dokumentasi dan Referensi
 Worksheet 3 (User, Stakeholder, 5 asumsi; tangkapan layar BNI Wondr); Worksheet 5 (Interview Record U1–U8, Kuisioner_RI.xlsx, rekap Likert 5 responden); Worksheet 6 (Empathy Map dan Persona); Worksheet 7 (User Journey dan Moment of Truth); Worksheet 8 (Requirement R1–R8 dan User Stories); Worksheet 9 (Information Architecture); Worksheet 12 (Wireframe and Prototype).

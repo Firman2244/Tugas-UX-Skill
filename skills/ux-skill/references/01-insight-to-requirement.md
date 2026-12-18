@@ -19,3 +19,7 @@ Contoh: As a mahasiswa pengguna mobile banking, I want to melihat saldo yang bis
 
 ## Cek
 - Setiap requirement punya sumber insight. Target yang belum diuji ditandai "usulan".
+
+## Hasil di repositori ini
+- Tabel R1–R8 dan prioritas: `project-context.md`; fitur turunan R1–R8 di README bagian 3.
+- Target UX requirement dipakai sebagai kriteria uji di tahap 6; setelah diuji, statusnya dicatat (tercapai atau belum), bukan dihapus.

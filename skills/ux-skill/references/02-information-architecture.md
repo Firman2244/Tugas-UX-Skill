@@ -22,3 +22,7 @@
 
 ## Cek
 - Informasi yang dibutuhkan pada moment of truth muncul langsung di halaman terkait, bukan hanya di menu bantuan.
+
+## Hasil di repositori ini
+- Sitemap dan menu utama (Beranda, Mutasi, Bantuan): `UX-SPEC.md` bagian 4.
+- Informasi batas nominal berada langsung di Input Nominal, dengan rincian aturan di Pusat Bantuan.

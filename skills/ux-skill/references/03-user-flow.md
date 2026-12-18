@@ -16,3 +16,7 @@ flowchart TD
 ## Cek
 - Ada jalur sukses, jalur error (pencegahan), dan jalur pemulihan (setelah gagal).
 - Setiap simpul punya layar di wireframe.
+
+## Hasil di repositori ini
+- Alur PRD: README bagian 4. Alur purwarupa (termasuk "Tetap lanjutkan"): `UX-SPEC.md` bagian 5.
+- Bila alur pada purwarupa berbeda dari PRD, catat perbedaannya di kesenjangan `UX-SPEC.md`.
