@@ -16,6 +16,8 @@ Panduan untuk AI coding agent yang bekerja di repositori ini. Manusia: baca `REA
 | `CHANGELOG.md` | Riwayat versi aplikasi (purwarupa) |
 | `AGENTS.md` | Panduan ini |
 | `skills/ux-skill/` | UX Skill. Baca `SKILL.md` sebelum mengerjakan tugas UX |
+| `UX-SPEC.md`, `INTERACTION-SPEC.md`, `DESIGN-SYSTEM.md`, `ACCEPTANCE-CRITERIA.md` | Spesifikasi turunan dari purwarupa; perbarui bila perilaku, tampilan, atau requirement berubah |
+| `PERBANDINGAN-PRD-vs-UX-SKILL.md` | Perbandingan PRD only vs PRD + UX Skill |
 | `src/index.html` | Purwarupa (kode sumber utama) |
 | `docs/wireframe/` | Wireframe 8 layar (PNG) |
 | `.github/workflows/deploy.yml` | Deployment otomatis folder `src/` ke GitHub Pages |
@@ -55,6 +57,7 @@ Setelah mengubah `src/index.html`, jalankan dan pastikan tidak ada error di cons
 
 ## Dokumentasi yang harus ikut diperbarui
 - `CHANGELOG.md` hanya mencatat perubahan aplikasi (purwarupa) per versi, dengan kelompok Added, Changed, Removed, Fixed. Perubahan dokumen (PRD, skill, AGENTS.md) tidak dicatat di sana.
+- Bila perubahan aplikasi mengubah perilaku, tampilan, atau hasil pemeriksaan, perbarui juga `UX-SPEC.md`, `INTERACTION-SPEC.md`, `DESIGN-SYSTEM.md`, dan `ACCEPTANCE-CRITERIA.md`.
 - Bila perubahan aplikasi memengaruhi fitur, perbarui "Status Implementasi" dan "Versi aplikasi" di `README.md`, serta nomor versi di `<title>`/judul `src/index.html`.
 
 ## Pertimbangan keamanan

@@ -26,6 +26,17 @@
 ## Pengembangan dengan UX Skill dan AI Agent
 Repositori ini memakai [UX Skill](skills/ux-skill/SKILL.md) dan [AGENTS.md](AGENTS.md) sebagai panduan kerja AI agent. UX Skill menetapkan urutan kerja dari insight, requirement, information architecture, user flow, wireframe, sampai purwarupa dan uji kebergunaan. AGENTS.md memuat konteks proyek, struktur berkas, dan aturan yang harus dipatuhi agent (misalnya tidak mengklaim hasil uji yang belum dilakukan dan selalu memperbarui CHANGELOG).
 
+## Dokumen Spesifikasi UX
+Dokumen berikut menerangkan purwarupa v0.5.0 dan disusun dari kode serta PRD ini (bukan mendahului purwarupa).
+
+| Dokumen | Isi |
+| --- | --- |
+| [UX-SPEC.md](UX-SPEC.md) | Keterlacakan R1-R8 → layar → komponen, inventaris layar, alur, keadaan layar, kesenjangan yang diketahui |
+| [INTERACTION-SPEC.md](INTERACTION-SPEC.md) | Perilaku tiap layar, aturan data, parameter URL, waktu dan gerak |
+| [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) | Warna, tipografi, jarak, komponen, aksesibilitas, rasio kontras yang dihitung |
+| [ACCEPTANCE-CRITERIA.md](ACCEPTANCE-CRITERIA.md) | Kriteria penerimaan per requirement dan hasil pemeriksaan fungsional |
+| [PERBANDINGAN-PRD-vs-UX-SKILL.md](PERBANDINGAN-PRD-vs-UX-SKILL.md) | Perbandingan pengerjaan PRD only dengan PRD + UX Skill beserta batasannya |
+
 ## 1. Objective
 **Tujuan bisnis:** Mengurangi top-up gagal akibat nominal yang melebihi saldo yang bisa digunakan, serta mengurangi pengecekan mutasi dan aduan ke Layanan Pelanggan setelah top-up gagal, sehingga kepercayaan nasabah terhadap mobile banking meningkat.
 
