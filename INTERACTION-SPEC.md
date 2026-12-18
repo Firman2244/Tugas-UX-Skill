@@ -128,3 +128,17 @@ Bottom-sheet peringatan (`role="alertdialog"`):
 
 ## 7. Di luar cakupan
 Transfer, QRIS, Tagihan, Profil, Simpan bukti, dan Hubungi Layanan Pelanggan hanya menampilkan pesan simulasi. Tidak ada jaringan, penyimpanan, atau autentikasi nyata.
+
+## 8. Versi Laravel (v0.6.0)
+Folder `laravel/` menjalankan tampilan dan alur yang sama dengan bagian 3, dengan perbedaan berikut.
+
+| Hal | `src/index.html` | `laravel/` |
+| --- | --- | --- |
+| Sumber data saldo, biaya, tujuan | Konstanta di JavaScript | Tabel `rekening` dan `tujuan_topup` |
+| Proses setelah PIN | Diputuskan di browser | `POST /topup`; server memvalidasi ulang nominal (gagal bila > saldo yang bisa digunakan) |
+| Riwayat / Mutasi | Memori browser, hilang saat dimuat ulang | Tabel `transaksi_topup`; layar Mutasi memanggil `GET /transaksi` |
+| Nomor referensi | Tetap `TU2611230001` | Dibuat server: `TU` + tanggal + nomor urut |
+| Gagal kirim ke server | - | Kembali ke Konfirmasi dengan toast "Top-up tidak terkirim" |
+| Muat Mutasi | - | Teks "Memuat riwayat…", lalu daftar atau empty state; bila gagal, "Riwayat tidak dapat dimuat" |
+
+Validasi server menolak permintaan dengan tujuan yang tidak terdaftar, nomor tujuan bukan 8-20 digit, nominal kurang dari 1, atau PIN bukan 6 digit (HTTP 422).

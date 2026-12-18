@@ -3,6 +3,17 @@
 Catatan perubahan versi aplikasi (purwarupa) Top-up E-Wallet Mobile Banking.
 Format: [versi] - tanggal, lalu daftar Added / Changed / Removed / Fixed. Versi terbaru ada di bagian atas.
 
+## [0.6.0] - 2026-12-18
+### Added
+- Versi Laravel 13 dengan database MySQL di folder `laravel/`: tabel `rekening`, `tujuan_topup` (e-wallet dan BCA Virtual Account), dan `transaksi_topup`, beserta seeder data simulasi.
+- Top-up diproses di server (`POST /topup`): nominal divalidasi ulang terhadap saldo yang bisa digunakan; transaksi berhasil dan gagal disimpan dengan status dana dan nomor referensi.
+- Riwayat transaksi dalam JSON (`GET /transaksi`).
+### Changed
+- Layar Mutasi pada versi Laravel membaca riwayat dari database, bukan dari memori browser.
+- Saldo, saldo minimal, biaya admin, daftar e-wallet, dan nama Virtual Account diambil dari database; nomor referensi dibuat server.
+### Catatan
+- Tampilan dan alur sama dengan `src/index.html` v0.5.0, yang tetap dipakai untuk GitHub Pages.
+
 ## [0.5.0] - 2026-12-13
 ### Added
 - Pilihan "Tetap lanjutkan (tidak disarankan)" pada peringatan nominal melebihi batas, sehingga pengguna yang mengabaikan peringatan bisa menjalani alur gagal dan pemulihan.
