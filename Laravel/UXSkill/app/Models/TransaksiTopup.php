@@ -11,7 +11,7 @@ class TransaksiTopup extends Model
 
     protected $fillable = [
         'rekening_id', 'tujuan', 'nomor_tujuan', 'nominal', 'biaya_admin',
-        'status', 'status_dana', 'penyebab', 'no_referensi',
+        'status', 'status_dana', 'penyebab', 'no_referensi', 'kode_sesi',
     ];
 
     protected $casts = [

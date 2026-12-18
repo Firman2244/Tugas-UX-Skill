@@ -3,6 +3,16 @@
 Catatan perubahan versi aplikasi (purwarupa) Top-up E-Wallet Mobile Banking.
 Format: [versi] - tanggal, lalu daftar Added / Changed / Removed / Fixed. Versi terbaru ada di bagian atas.
 
+## [0.7.0] - 2026-12-18
+### Added
+- Halaman uji kebergunaan tanpa moderator di versi Laravel (`/uji`): pembuka, profil peserta, 3 tugas dengan instruksi netral, pertanyaan setelah tiap tugas, System Usability Scale (10 butir), dan masukan akhir dalam satu halaman bersama purwarupa.
+- Metrik otomatis per tugas: durasi, jumlah ketukan, urutan layar, munculnya peringatan dan pilihan peserta, sampai/tidaknya layar PIN, hasil top-up, penggunaan "Gunakan maksimal" dan "Coba lagi", serta waktu dari layar gagal ke berhasil.
+- Tabel `hasil_uji` dan kolom `transaksi_topup.kode_sesi`; skor SUS dihitung server.
+- Ekspor hasil: `GET /uji/hasil` (JSON) dan `GET /uji/hasil.csv` (CSV), dapat dilindungi dengan `UJI_KEY` di `.env`.
+- Halaman rekap `GET /uji/rekap`: ringkasan per pertanyaan (jumlah pilihan, rata-rata skala, daftar jawaban isian), metrik per tugas, tabel SUS, dan jawaban per responden; dapat dicetak atau disimpan sebagai PDF.
+### Changed
+- Layar Mutasi pada sesi uji hanya menampilkan transaksi sesi itu; tanpa sesi, transaksi dari sesi uji tidak ditampilkan.
+
 ## [0.6.0] - 2026-12-18
 ### Added
 - Versi Laravel 13 dengan database MySQL di folder `Laravel/UXSkill/`: tabel `rekening`, `tujuan_topup` (e-wallet dan BCA Virtual Account), dan `transaksi_topup`, beserta seeder data simulasi.

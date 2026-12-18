@@ -188,7 +188,7 @@ input[type=tel]{border-radius:12px;padding:13px;font-size:16px}
 <p class="tag">Data dan angka hanya ilustrasi; aturan saldo sebenarnya ditetapkan bank.</p>
 </div>
 <script>
-window.APP = {!! json_encode(['total' => $rekening->total_saldo, 'maks' => $saldoBisaDigunakan, 'admin' => $rekening->biaya_admin, 'va' => $virtualAccount, 'urlTopup' => route('topup.store'), 'urlRiwayat' => route('topup.riwayat')]) !!};
+window.APP = {!! json_encode(['total' => $rekening->total_saldo, 'maks' => $saldoBisaDigunakan, 'admin' => $rekening->biaya_admin, 'va' => $virtualAccount, 'urlTopup' => route('topup.store'), 'urlRiwayat' => route('topup.riwayat'), 'sesi' => $kodeSesi ?? null]) !!};
 </script>
 @verbatim
 <script>
@@ -204,7 +204,7 @@ function go(id){var c=document.querySelector(".scr:not([hidden])");if(c&&(id==="
  if(id==="s7"){$("rW").textContent=S.w;$("rA").textContent=rp(S.a);$("rS").textContent=rp(S.tot-S.a-ADM);$("rRef").textContent=S.ref||"-"}}
 function mutRow(h){return '<div class="box"><div class="row"><b>Top-up '+h.w+'</b><b>'+rp(h.a)+'</b></div><div class="st '+(h.ok?"ok":"w")+'" style="margin:6px 0 0;font-weight:600"><span aria-hidden="true">'+(h.ok?"✓":"!")+'</span><span>'+(h.ok?"Berhasil":"Gagal, dana tidak terpotong")+'</span></div></div>'}
 function mutasi(){var m=$("mut");m.innerHTML='<p class="note" style="text-align:center;margin-top:40px">Memuat riwayat…</p>';
- fetch(APP.urlRiwayat,{headers:{"Accept":"application/json"}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(list){
+ fetch(APP.urlRiwayat+(APP.sesi?"?sesi="+encodeURIComponent(APP.sesi):""),{headers:{"Accept":"application/json"}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(list){
   var all=S.hist.concat(list.map(function(t){return {w:t.tujuan,a:t.nominal,ok:t.status==="berhasil"}}));
   m.innerHTML=all.length?all.map(mutRow).join(""):'<p class="note" style="text-align:center;margin-top:40px">Belum ada transaksi top-up.<br>Transaksi yang dibuat di purwarupa muncul di sini.</p>'})
  .catch(function(){m.innerHTML='<p class="note" style="text-align:center;margin-top:40px">Riwayat tidak dapat dimuat. Coba lagi.</p>'})}
@@ -216,7 +216,7 @@ function chk(){var v=S.a,h=$("hint");$("b3").disabled=!v;
 function dots(){$("dots").innerHTML=[0,1,2,3,4,5].map(function(i){return '<i class="'+(i<S.pin.length?"f":"")+'"></i>'}).join("")}
 function proc(){go("s0");var t0=Date.now();
  fetch(APP.urlTopup,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json","X-CSRF-TOKEN":document.querySelector('meta[name="csrf-token"]').content},
-  body:JSON.stringify({tujuan:S.w,nomor_tujuan:$("num").value.replace(/\D/g,""),nominal:S.a,pin:S.pin})})
+  body:JSON.stringify({tujuan:S.w,nomor_tujuan:$("num").value.replace(/\D/g,""),nominal:S.a,pin:S.pin,kode_sesi:APP.sesi})})
  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||"Gagal memproses");return j})})
  .then(function(j){setTimeout(function(){
    if(j.status==="gagal"){S.mx=j.saldo_bisa_digunakan;go("s6")}else{S.ref=j.no_referensi;go("s7")}},Math.max(0,1300-(Date.now()-t0)))})
@@ -247,5 +247,8 @@ if(/[?&]uji/.test(location.search)){document.querySelectorAll(".wrap>.note").for
 if(/[?&]gagal/.test(location.search)){S.w="GoPay";S.a=1215000;S.hist.unshift({w:"GoPay",a:1215000,ok:0});go("s6")}else go("s1");
 </script>
 @endverbatim
+@if ($modeUji ?? false)
+@include('partials.panel-uji')
+@endif
 </body>
 </html>

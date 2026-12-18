@@ -27,6 +27,10 @@ Versi Laravel dari purwarupa `src/index.html` v0.5.0. Tampilan dan alur sama; be
 | GET | `/` | Purwarupa top-up (data dari database). Mendukung `?uji` dan `?uji&gagal` |
 | POST | `/topup` | Memproses top-up setelah PIN. Nominal di atas saldo yang bisa digunakan dicatat gagal dengan dana tidak terpotong |
 | GET | `/transaksi` | Riwayat transaksi (JSON); dipakai layar Mutasi |
+| GET | `/uji` | Uji kebergunaan: tugas, kuesioner, dan metrik otomatis bersama purwarupa |
+| POST | `/uji` | Menyimpan hasil satu sesi uji ke tabel `hasil_uji` |
+| GET | `/uji/rekap` | Rekap hasil uji yang mudah dibaca (ringkasan + per responden); tambahkan `?key=` bila `UJI_KEY` diisi |
+| GET | `/uji/hasil`, `/uji/hasil.csv` | Ekspor hasil uji (JSON/CSV); tambahkan `?key=` bila `UJI_KEY` diisi di `.env` |
 
 ## Menjalankan di Laragon
 1. Salin folder proyek ke `C:\laragon\www\` lalu klik **Start All** di Laragon.

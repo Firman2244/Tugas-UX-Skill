@@ -37,6 +37,7 @@ class TopupController extends Controller
             'nomor_tujuan' => ['required', 'regex:/^[0-9]{8,20}$/'],
             'nominal' => ['required', 'integer', 'min:1'],
             'pin' => ['required', 'digits:6'],
+            'kode_sesi' => ['nullable', 'alpha_num', 'max:20'],
         ]);
 
         $rekening = Rekening::firstOrFail();
@@ -53,6 +54,7 @@ class TopupController extends Controller
             'status' => $gagal ? 'gagal' : 'berhasil',
             'status_dana' => $gagal ? 'tidak_terpotong' : 'terpotong',
             'penyebab' => $gagal ? 'Nominal melebihi saldo yang bisa digunakan.' : null,
+            'kode_sesi' => $data['kode_sesi'] ?? null,
         ]);
 
         if (! $gagal) {
@@ -70,11 +72,19 @@ class TopupController extends Controller
         ]);
     }
 
-    /** Riwayat top-up dari database, terbaru di atas. Dipakai layar Mutasi (R7). */
-    public function riwayat(): JsonResponse
+    /**
+     * Riwayat top-up dari database, terbaru di atas. Dipakai layar Mutasi (R7).
+     * Dengan ?sesi=KODE hanya transaksi sesi uji itu yang ditampilkan; tanpa parameter,
+     * transaksi dari sesi uji tidak ikut ditampilkan.
+     */
+    public function riwayat(Request $request): JsonResponse
     {
+        $sesi = $request->query('sesi');
+
         return response()->json(
-            TransaksiTopup::latest('id')->get(['id', 'tujuan', 'nomor_tujuan', 'nominal', 'biaya_admin', 'status', 'status_dana', 'penyebab', 'no_referensi', 'created_at'])
+            TransaksiTopup::query()
+                ->when($sesi, fn ($q) => $q->where('kode_sesi', $sesi), fn ($q) => $q->whereNull('kode_sesi'))
+                ->latest('id')->get(['id', 'tujuan', 'nomor_tujuan', 'nominal', 'biaya_admin', 'status', 'status_dana', 'penyebab', 'no_referensi', 'created_at'])
         );
     }
 }

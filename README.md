@@ -6,7 +6,7 @@
 | --- | --- |
 | **Nama Produk** | Fitur Top-up E-Wallet pada Aplikasi Mobile Banking |
 | **Versi PRD** | 0.1 (draf) |
-| **Versi aplikasi (purwarupa)** | 0.6.0 (Laravel); HTML di `src/` tetap 0.5.0 |
+| **Versi aplikasi (purwarupa)** | 0.7.0 (Laravel); HTML di `src/` tetap 0.5.0 |
 | **Penulis** | Firman Maulana Bhagaskara (202310370311355) |
 | **Tanggal Pembuatan** | 23 November 2026 |
 | **Riwayat versi aplikasi** | [CHANGELOG.md](CHANGELOG.md) |
@@ -24,6 +24,7 @@
 - Sejak v0.2.0: tombol Mutasi dan Bantuan di Beranda, "Cek Mutasi" dan "Hubungi CS" di layar gagal, serta "Baca aturan lengkap" membuka layar sungguhan; di Pilih E-Wallet tersedia jalur "Atau top-up via BCA Virtual Account".
 - Website versi HTML (GitHub Pages): https://firman2244.github.io/Tugas-UX-Skill/ (lihat bagian Deployment).
 - Website versi Laravel + MySQL (InfinityFree): https://uxskill.infinityfree.me (riwayat transaksi dalam JSON: https://uxskill.infinityfree.me/transaksi)
+- Uji kebergunaan (tugas + kuesioner + metrik otomatis dalam satu halaman): https://uxskill.infinityfree.me/uji
 
 ## Pengembangan dengan UX Skill dan AI Agent
 Repositori ini memakai [UX Skill](skills/ux-skill/SKILL.md) dan [AGENTS.md](AGENTS.md) sebagai panduan kerja AI agent. UX Skill menetapkan urutan kerja dari insight, requirement, information architecture, user flow, wireframe, sampai purwarupa dan uji kebergunaan. AGENTS.md memuat konteks proyek, struktur berkas, dan aturan yang harus dipatuhi agent (misalnya tidak mengklaim hasil uji yang belum dilakukan dan selalu memperbarui CHANGELOG).

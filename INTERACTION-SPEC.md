@@ -142,3 +142,20 @@ Folder `Laravel/UXSkill/` menjalankan tampilan dan alur yang sama dengan bagian 
 | Muat Mutasi | - | Teks "Memuat riwayat…", lalu daftar atau empty state; bila gagal, "Riwayat tidak dapat dimuat" |
 
 Validasi server menolak permintaan dengan tujuan yang tidak terdaftar, nomor tujuan bukan 8-20 digit, nominal kurang dari 1, atau PIN bukan 6 digit (HTTP 422).
+
+## 9. Halaman uji kebergunaan `/uji` (v0.7.0)
+Halaman ini memakai purwarupa yang sama dengan `/` dan menambah panel uji di atasnya. Setiap kunjungan mendapat kode sesi unik.
+
+| Langkah | Tampilan | Perilaku |
+| --- | --- | --- |
+| Pembuka | Layar penuh | Penjelasan, batasan fitur, tombol Mulai |
+| Profil | Layar penuh | 7 pertanyaan; pertanyaan wajib yang kosong diberi tanda merah |
+| Kartu tugas | Layar penuh | Instruksi netral; tombol "Mulai tugas" mengatur ulang purwarupa ke Beranda |
+| Mengerjakan tugas | Purwarupa + bilah atas | Bilah berisi "Lihat tugas", "Menyerah", "Selesai"; ketukan di dalam ponsel dan perpindahan layar dicatat |
+| Pertanyaan tugas | Layar penuh | 4-5 pertanyaan per tugas |
+| SUS + masukan | Layar penuh | 10 butir skala 1-5 dan 3 isian bebas |
+| Kirim | Layar penuh | `POST /uji`; bila gagal, tombol berubah menjadi "Kirim ulang" |
+
+Tugas: (1) top-up GoPay sebesar mungkin sampai Konfirmasi (berhasil bila Konfirmasi berisi GoPay dan nominal = saldo yang bisa digunakan); (2) top-up OVO Rp1.215.000 (berhasil bila peringatan muncul dan layar PIN tidak dibuka); (3) top-up OVO Rp1.215.000 apa adanya, memastikan status dana, lalu menyelesaikan top-up (berhasil bila layar gagal muncul lalu top-up berhasil).
+
+Transaksi selama sesi disimpan dengan `kode_sesi`; layar Mutasi di halaman `/uji` hanya menampilkan transaksi sesi itu. Hasil diekspor lewat `/uji/hasil.csv` (dan `?key=` bila `UJI_KEY` diisi).

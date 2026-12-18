@@ -95,6 +95,12 @@ return [
     |
     */
 
+    /*
+    | Kunci untuk mengunduh hasil uji kebergunaan (/uji/hasil.csv?key=...).
+    | Bila kosong, hasil dapat diunduh tanpa kunci.
+    */
+    'uji_key' => env('UJI_KEY'),
+
     'cipher' => 'AES-256-CBC',
 
     'key' => env('APP_KEY'),
