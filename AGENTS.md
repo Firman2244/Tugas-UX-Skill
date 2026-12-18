@@ -6,7 +6,7 @@ Panduan untuk AI coding agent yang bekerja di repositori ini. Manusia: baca `REA
 - Purwarupa fitur top-up e-wallet dari rekening bank di aplikasi mobile banking (tugas mata kuliah Rekayasa Interaksi / UX).
 - Masalah yang diselesaikan: halaman input nominal tidak menampilkan saldo yang bisa digunakan, sehingga top-up bisa gagal setelah PIN dan pengguna cemas saldo terpotong.
 - Persona: Farrel Abimanyu, mahasiswa 19-22 tahun. Requirement R1-R8 ada di `skills/ux-skill/references/project-context.md`.
-- Tumpukan teknologi: (1) `src/index.html`: satu file HTML + CSS + JavaScript murni, tanpa framework dan tanpa backend (dipublikasikan ke GitHub Pages); (2) `laravel/`: Laravel 13 (PHP 8.3) + MySQL dengan view Blade yang berasal dari `src/index.html`.
+- Tumpukan teknologi: (1) `src/index.html`: satu file HTML + CSS + JavaScript murni, tanpa framework dan tanpa backend (dipublikasikan ke GitHub Pages); (2) `Laravel/UXSkill/`: Laravel 13 (PHP 8.3) + MySQL dengan view Blade yang berasal dari `src/index.html`.
 - Sumber kebenaran fitur dan requirement: PRD di `README.md`.
 
 ## Struktur repositori
@@ -19,7 +19,7 @@ Panduan untuk AI coding agent yang bekerja di repositori ini. Manusia: baca `REA
 | `UX-SPEC.md`, `INTERACTION-SPEC.md`, `DESIGN-SYSTEM.md`, `ACCEPTANCE-CRITERIA.md` | Spesifikasi turunan dari purwarupa; perbarui bila perilaku, tampilan, atau requirement berubah |
 | `PERBANDINGAN-PRD-vs-UX-SKILL.md` | Perbandingan PRD only vs PRD + UX Skill |
 | `src/index.html` | Purwarupa HTML (GitHub Pages) |
-| `laravel/` | Versi Laravel + MySQL: migration, seeder, model, `TopupController`, view `topup.blade.php`. Panduan di `laravel/README.md` |
+| `Laravel/UXSkill/` | Versi Laravel + MySQL: migration, seeder, model, `TopupController`, view `topup.blade.php`. Panduan di `Laravel/UXSkill/README.md` |
 | `docs/wireframe/` | Wireframe 8 layar (PNG) |
 | `.github/workflows/deploy.yml` | Deployment otomatis folder `src/` ke GitHub Pages |
 
@@ -44,7 +44,7 @@ Setelah mengubah `src/index.html`, jalankan dan pastikan tidak ada error di cons
 ## Gaya kode dan konvensi
 - Satu file `src/index.html`; CSS dan JavaScript di dalam file yang sama.
 - Tanpa library eksternal (CDN, font eksternal). `src/index.html` tanpa permintaan jaringan; view Laravel hanya memanggil rute aplikasinya sendiri (`POST /topup`, `GET /transaksi`).
-- Perubahan tampilan atau alur dilakukan di `src/index.html` dan `laravel/resources/views/topup.blade.php` agar keduanya tetap sama.
+- Perubahan tampilan atau alur dilakukan di `src/index.html` dan `Laravel/UXSkill/resources/views/topup.blade.php` agar keduanya tetap sama.
 - Bahasa antarmuka: Indonesia, bahasa awam tanpa istilah teknis. Format uang `Rp1.214.000`.
 - Status tidak boleh dibedakan hanya dengan warna; selalu sertakan ikon atau teks.
 - Target sentuh minimal 44 px; dukung mode terang dan gelap; hormati `prefers-reduced-motion`.

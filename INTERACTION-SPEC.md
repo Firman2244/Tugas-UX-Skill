@@ -130,9 +130,9 @@ Bottom-sheet peringatan (`role="alertdialog"`):
 Transfer, QRIS, Tagihan, Profil, Simpan bukti, dan Hubungi Layanan Pelanggan hanya menampilkan pesan simulasi. Tidak ada jaringan, penyimpanan, atau autentikasi nyata.
 
 ## 8. Versi Laravel (v0.6.0)
-Folder `laravel/` menjalankan tampilan dan alur yang sama dengan bagian 3, dengan perbedaan berikut.
+Folder `Laravel/UXSkill/` menjalankan tampilan dan alur yang sama dengan bagian 3, dengan perbedaan berikut.
 
-| Hal | `src/index.html` | `laravel/` |
+| Hal | `src/index.html` | `Laravel/UXSkill/` |
 | --- | --- | --- |
 | Sumber data saldo, biaya, tujuan | Konstanta di JavaScript | Tabel `rekening` dan `tujuan_topup` |
 | Proses setelah PIN | Diputuskan di browser | `POST /topup`; server memvalidasi ulang nominal (gagal bila > saldo yang bisa digunakan) |

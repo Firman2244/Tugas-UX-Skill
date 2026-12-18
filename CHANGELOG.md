@@ -5,7 +5,7 @@ Format: [versi] - tanggal, lalu daftar Added / Changed / Removed / Fixed. Versi 
 
 ## [0.6.0] - 2026-12-18
 ### Added
-- Versi Laravel 13 dengan database MySQL di folder `laravel/`: tabel `rekening`, `tujuan_topup` (e-wallet dan BCA Virtual Account), dan `transaksi_topup`, beserta seeder data simulasi.
+- Versi Laravel 13 dengan database MySQL di folder `Laravel/UXSkill/`: tabel `rekening`, `tujuan_topup` (e-wallet dan BCA Virtual Account), dan `transaksi_topup`, beserta seeder data simulasi.
 - Top-up diproses di server (`POST /topup`): nominal divalidasi ulang terhadap saldo yang bisa digunakan; transaksi berhasil dan gagal disimpan dengan status dana dan nomor referensi.
 - Riwayat transaksi dalam JSON (`GET /transaksi`).
 ### Changed

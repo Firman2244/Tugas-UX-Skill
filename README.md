@@ -17,7 +17,7 @@
 
 ## Demo dan Source Code
 - Source code purwarupa: [`src/index.html`](src/index.html) (satu file HTML, tanpa dependensi, data simulasi).
-- Versi Laravel + database MySQL: folder [`laravel/`](laravel/). Dijalankan lokal dengan Laragon (`composer install`, `php artisan migrate --seed`); langkah lengkap di [`laravel/README.md`](laravel/README.md). GitHub Pages hanya menampilkan versi HTML karena tidak dapat menjalankan PHP.
+- Versi Laravel + database MySQL: folder [`Laravel/UXSkill/`](Laravel/UXSkill/). Dijalankan lokal dengan Laragon (`composer install`, `php artisan migrate --seed`); langkah lengkap di [`Laravel/UXSkill/README.md`](Laravel/UXSkill/README.md). GitHub Pages hanya menampilkan versi HTML karena tidak dapat menjalankan PHP.
 - Mode uji kebergunaan: tambahkan `?uji` di alamat (misalnya `.../?uji`) untuk menyembunyikan petunjuk alur. Tambahkan `&gagal` (`.../?uji&gagal`) untuk membuka purwarupa langsung di layar top-up gagal.
 - Jalankan lokal: buka `src/index.html` di browser, atau gunakan ekstensi Live Server di VS Code.
 - Cara mencoba: ketik `1215000` di kolom nominal lalu tekan Lanjut; muncul peringatan dengan pilihan "Gunakan nominal maksimal", "Ubah nominal", atau "Tetap lanjutkan". Nominal sampai batas maksimal (Rp1.214.000) langsung berhasil. Bila memilih "Tetap lanjutkan" dengan nominal di atas batas, top-up gagal setelah PIN dan layar gagal menawarkan "Coba lagi dengan nominal maksimal".

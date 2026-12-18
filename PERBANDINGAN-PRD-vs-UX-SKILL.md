@@ -23,7 +23,7 @@ Proyek yang sama (Top-up E-Wallet Mobile Banking, mata kuliah Rekayasa Interaksi
 | Konvensi aksesibilitas tertulis | Hanya di persyaratan non-fungsional PRD (mis. status tidak hanya dengan warna) | Ditulis di `AGENTS.md` dan `05-prototype.md` (target 44 px, mode terang/gelap, reduced-motion), lalu dirinci di `DESIGN-SYSTEM.md` |
 | Dukungan uji kebergunaan di purwarupa | Tidak tercatat | Parameter `?uji` dan `?uji&gagal` (v0.4.0, v0.5.0) |
 | Deployment | Tidak ada sebelumnya; ditambahkan workflow GitHub Pages pada 18 Des 2026 | GitHub Actions ke GitHub Pages sejak 29 Nov 2026 |
-| Versi Laravel + MySQL (ditambahkan 18 Des 2026) | Folder `laravel/`: tabel `rekening`, `e_wallets`, `transaksi_topup`; tanpa layar Mutasi sehingga riwayat hanya lewat `GET /transaksi` | Folder `laravel/`: tabel `rekening`, `tujuan_topup`, `transaksi_topup`; layar Mutasi membaca riwayat dari database |
+| Versi Laravel + MySQL (ditambahkan 18 Des 2026) | Folder `Code Project Laravel/PRDonly/`: tabel `rekening`, `e_wallets`, `transaksi_topup`; tanpa layar Mutasi sehingga riwayat hanya lewat `GET /transaksi` | Folder `Laravel/UXSkill/`: tabel `rekening`, `tujuan_topup`, `transaksi_topup`; layar Mutasi membaca riwayat dari database |
 | Berkas purwarupa di repositori | `prototype/index.html` (dibuat 23 Nov 2026; baru dimasukkan ke repositori 18 Des 2026 dari salinan lokal karena sebelumnya tidak ter-push) | `src/index.html` (v0.5.0) |
 
 ## 2. Perbandingan purwarupa
